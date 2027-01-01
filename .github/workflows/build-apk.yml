@@ -34,7 +34,7 @@ jobs:
           echo "Proyek ditemukan di: $APP_DIR"
           cd "$APP_DIR"
 
-          npm install
+          npm install --legacy-peer-deps
           if [ ! -d "android" ]; then
             npx cap add android
           fi
