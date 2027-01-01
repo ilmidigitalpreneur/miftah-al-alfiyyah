@@ -110,4 +110,61 @@
       });
     }
   });
+   // Bridge Text-to-Speech Native untuk APK Android (WebView tidak support Web Speech API)
+  const capTts = window.Capacitor;
+  if (capTts && typeof capTts.isNativePlatform === "function" && capTts.isNativePlatform()) {
+    const TTS = capTts.Plugins && capTts.Plugins.TextToSpeech;
+    if (TTS) {
+      const nativeSynth = {
+        speaking: false,
+        paused: false,
+        pending: false,
+        getVoices: () => [],
+        cancel: () => {
+          nativeSynth.speaking = false;
+          TTS.stop().catch(() => {});
+        },
+        pause: () => {},
+        resume: () => {},
+        speak: (utterance) => {
+          const text = utterance && utterance.text ? String(utterance.text) : "";
+          const lang = (utterance && utterance.lang) ? utterance.lang : "ar-SA";
+          const rate = (utterance && utterance.rate) ? utterance.rate : 0.9;
+          const pitch = (utterance && utterance.pitch) ? utterance.pitch : 1.0;
+
+          nativeSynth.speaking = true;
+          if (utterance && typeof utterance.onstart === "function") utterance.onstart();
+
+          TTS.speak({ text, lang, rate, pitch, volume: 1.0 })
+            .then(() => {
+              nativeSynth.speaking = false;
+              if (utterance && typeof utterance.onend === "function") utterance.onend();
+            })
+            .catch((err) => {
+              nativeSynth.speaking = false;
+              if (utterance && typeof utterance.onerror === "function") utterance.onerror(err);
+            });
+        }
+      };
+
+      try {
+        Object.defineProperty(window, "speechSynthesis", {
+          value: nativeSynth,
+          configurable: true
+        });
+      } catch (e) {
+        window.speechSynthesis = nativeSynth;
+      }
+
+      if (typeof window.SpeechSynthesisUtterance === "undefined") {
+        window.SpeechSynthesisUtterance = function (text) {
+          this.text = text || "";
+          this.lang = "ar-SA";
+          this.rate = 0.9;
+          this.pitch = 1.0;
+          this.volume = 1.0;
+        };
+      }
+    }
+  }
 })();
