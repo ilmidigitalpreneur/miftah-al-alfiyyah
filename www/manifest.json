@@ -1,0 +1,27 @@
+{
+  "name": "Miftah Al-Alfiyyah — LMS 1002 Bait Alfiyyah Ibnu Malik",
+  "short_name": "Miftah Alfiyyah",
+  "description": "Aplikasi Pembelajaran Interaktif Kitab Alfiyyah Ibnu Malik & Syarah Ibnu Aqil untuk Santri Indonesia. Pengembang: Ilmi, S.Pd., M.Pd.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./index.html",
+  "scope": "./",
+  "orientation": "portrait-primary"
+}

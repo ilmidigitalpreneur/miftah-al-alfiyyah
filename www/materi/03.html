@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Modul 03: 'Alam, Isyarah, Maushul & Alif-Lam (Bait 72 – 112) — Miftah Al-Alfiyyah</title>
+  <meta name="description" content="Materi, Syarah Ibnu Aqil, Bagan Tasyjir, dan Kuis 'Alam, Isyarah, Maushul & Alif-Lam (Bait 72 – 112) — LBBA Miftahul Islam.">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" aria-label="Daftar 12 Modul Alfiyyah"></aside>
+    <main id="page-root" class="main-content"></main>
+  </div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/app.js"></script>
+  <script src="../shared/apk-bridge.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      MiftahApp.init({
+        page: "materi",
+        moduleSlug: "03",
+        basePath: ".."
+      });
+    });
+  </script>
+</body>
+</html>

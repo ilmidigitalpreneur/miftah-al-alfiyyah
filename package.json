@@ -1,0 +1,27 @@
+{
+  "name": "miftah-al-alfiyyah-apk",
+  "version": "1.0.2",
+  "description": "APK Android Miftah Al-Alfiyyah — LMS 1002 Bait Alfiyyah Ibnu Malik (LBBA Miftahul Islam)",
+  "private": true,
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:config": "node android-config/configure-android.mjs",
+    "cap:assets": "npx capacitor-assets generate --android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "apk:debug": "cd android && ./gradlew assembleDebug",
+    "apk:release": "cd android && ./gradlew assembleRelease",
+    "aab:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/splash-screen": "^6.2.0",
+    "@capacitor/status-bar": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
