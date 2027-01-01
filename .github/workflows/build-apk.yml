@@ -1,0 +1,60 @@
+name: Build APK Miftah Al-Alfiyyah
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Build Debug APK
+        run: |
+          PKG_PATH=$(find . -maxdepth 3 -name "package.json" -not -path "*/node_modules/*" | head -n 1)
+          if [ -z "$PKG_PATH" ]; then
+            echo "ERROR: package.json tidak ditemukan di repositori!"
+            exit 1
+          fi
+          APP_DIR=$(dirname "$PKG_PATH")
+          echo "Proyek ditemukan di: $APP_DIR"
+          cd "$APP_DIR"
+
+          npm install
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          if [ -f "android-config/configure-android.mjs" ]; then
+            node android-config/configure-android.mjs
+          fi
+          if [ -d "resources" ]; then
+            npx capacitor-assets generate --android
+          fi
+          npx cap sync android
+
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+          mkdir -p "$GITHUB_WORKSPACE/dist-apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/dist-apk/Miftah-Al-Alfiyyah-v1.0.2-debug.apk"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Miftah-Al-Alfiyyah-v1.0.2-APK
+          path: dist-apk/Miftah-Al-Alfiyyah-v1.0.2-debug.apk
